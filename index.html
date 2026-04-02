@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Ronak Vusirikala — portfolio" />
+  <title>Ronak Vusirikala</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="logo" href="#top" data-nav>RV</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#about" data-nav>About</a>
+      <a href="#experience" data-nav>Experience</a>
+      <a href="#works" data-nav>Work</a>
+      <a href="#skills" data-nav>Skills</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="hero" aria-labelledby="hero-heading">
+      <div class="hero__inner">
+        <p class="hero__eyebrow" id="hero-eyebrow"></p>
+        <h1 class="hero__title" id="hero-heading"></h1>
+        <p class="hero__tagline" id="hero-tagline"></p>
+        <ul class="hero__links" id="hero-links"></ul>
+      </div>
+      <div class="hero__accent" aria-hidden="true"></div>
+    </section>
+
+    <section class="section section--about" id="about" aria-labelledby="about-heading">
+      <div class="section__grid">
+        <h2 class="section__label" id="about-heading">About</h2>
+        <div class="section__body prose" id="about-body"></div>
+      </div>
+    </section>
+
+    <section class="section section--education" id="education" aria-labelledby="education-heading" hidden>
+      <div class="section__grid">
+        <h2 class="section__label" id="education-heading">Education</h2>
+        <div id="education-body"></div>
+      </div>
+    </section>
+
+    <section class="section section--experience" id="experience" aria-labelledby="experience-heading">
+      <div class="section__grid section__grid--full">
+        <h2 class="section__label" id="experience-heading">Experience</h2>
+        <div class="card-stack" id="experience-cards"></div>
+      </div>
+    </section>
+
+    <section class="section section--works" id="works" aria-labelledby="works-heading">
+      <div class="section__grid section__grid--full">
+        <h2 class="section__label" id="works-heading">Selected work</h2>
+        <div class="works-grid" id="works-cards"></div>
+      </div>
+    </section>
+
+    <section class="section section--skills" id="skills" aria-labelledby="skills-heading">
+      <div class="section__grid section__grid--full">
+        <h2 class="section__label" id="skills-heading">Skills & interests</h2>
+        <div class="skills-grid" id="skills-body"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="site-footer__meta" id="footer-line"></p>
+    <button type="button" class="owner-pill" id="owner-trigger" aria-haspopup="dialog">Owner access</button>
+  </footer>
+
+  <div class="modal" id="password-modal" role="dialog" aria-modal="true" aria-labelledby="password-title" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel">
+      <h2 id="password-title" class="modal__title">Owner sign-in</h2>
+      <p class="modal__hint">Enter the portfolio password to turn on edit mode. Your browser will remember this session for a few hours.</p>
+      <form id="password-form">
+        <label class="field">
+          <span class="field__label">Password</span>
+          <input type="password" id="password-input" name="password" autocomplete="current-password" required />
+        </label>
+        <p class="form-error" id="password-error" role="alert" hidden></p>
+        <div class="modal__actions">
+          <button type="button" class="btn btn--ghost" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn--primary">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="edit-bar" id="edit-bar" hidden>
+    <span class="edit-bar__status" id="edit-status">Edit mode on</span>
+    <div class="edit-bar__actions">
+      <button type="button" class="btn btn--small btn--ghost" id="btn-open-editor">Edit content</button>
+      <button type="button" class="btn btn--small btn--ghost" id="btn-export-json">Download JSON</button>
+      <label class="btn btn--small btn--ghost file-import-label">
+        Import JSON
+        <input type="file" id="import-json" accept="application/json,.json" hidden />
+      </label>
+      <button type="button" class="btn btn--small btn--ghost" id="btn-reset-site">Reset to site file</button>
+      <button type="button" class="btn btn--small btn--primary" id="btn-save-local">Save changes</button>
+      <button type="button" class="btn btn--small btn--ghost" id="btn-sign-out">Sign out</button>
+    </div>
+  </div>
+
+  <aside class="drawer" id="editor-drawer" aria-hidden="true" hidden>
+    <div class="drawer__header">
+      <h2 class="drawer__title">Edit portfolio</h2>
+      <button type="button" class="drawer__close" id="drawer-close" aria-label="Close editor">×</button>
+    </div>
+    <div class="drawer__tabs" role="tablist" aria-label="Editor sections">
+      <button type="button" class="drawer__tab is-active" role="tab" aria-selected="true" data-tab="profile">Profile</button>
+      <button type="button" class="drawer__tab" role="tab" aria-selected="false" data-tab="about">About</button>
+      <button type="button" class="drawer__tab" role="tab" aria-selected="false" data-tab="education">Education</button>
+      <button type="button" class="drawer__tab" role="tab" aria-selected="false" data-tab="experiences">Experience</button>
+      <button type="button" class="drawer__tab" role="tab" aria-selected="false" data-tab="works">Published work</button>
+      <button type="button" class="drawer__tab" role="tab" aria-selected="false" data-tab="skills">Skills</button>
+    </div>
+    <div class="drawer__panels">
+      <div class="drawer__panel is-active" id="panel-profile" role="tabpanel"></div>
+      <div class="drawer__panel" id="panel-about" role="tabpanel" hidden></div>
+      <div class="drawer__panel" id="panel-education" role="tabpanel" hidden></div>
+      <div class="drawer__panel" id="panel-experiences" role="tabpanel" hidden></div>
+      <div class="drawer__panel" id="panel-works" role="tabpanel" hidden></div>
+      <div class="drawer__panel" id="panel-skills" role="tabpanel" hidden></div>
+    </div>
+  </aside>
+  <div class="drawer__scrim" id="drawer-scrim" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
